@@ -788,7 +788,7 @@ export async function toolsProvider(ctl: ToolsProviderController) {
     parameters: {
       recursive: z.boolean().optional(),
     },
-    implementation: async ({ recursive = true }) => {
+    implementation: async ({ recursive = true }: { recursive?: boolean } = {}) => {
       console.log("list_files tool called with parameters:", { recursive });
       const operation = "list_files";
       // Check if directory is set
